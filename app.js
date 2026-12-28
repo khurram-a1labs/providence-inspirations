@@ -111,7 +111,7 @@ const search=w=>{const {f,rent}=asked(w);closePanel();const to2=(rent?'rentals':
 
 /* ---- header ---- */
 $('#hsw').innerHTML=searchBox('hs','Search make or model');
-$('#htel').innerHTML=ic('phone')+`<span>${PHONE}</span>`;$('.icb').innerHTML=ic('heart')+'<em></em>';$('#finder').innerHTML=ic('search');
+$('.hr>.themes').innerHTML=THEME;$('#htel').innerHTML=ic('phone')+`<span>${PHONE}</span>`;$('.icb').innerHTML=ic('heart')+'<em></em>';$('#finder').innerHTML=ic('search');
 $('nav.main').innerHTML=NAV.map(n=>n[0][0]==='#'?`<a href="${n[0]}" data-k="${n[0]}">${n[1]}</a>`:`<div class="${n[0]==='m-about'?'dd':''}"><button data-menu="${n[0]}" data-k="${n[0]}" aria-expanded="false" aria-controls="${n[0]}">${n[1]} ${ic('down')}</button>${n[0]==='m-about'?`<div class="pop" id="m-about" hidden>${[['about','Our company'],['location','Location'],['careers','Careers'],['reviews','Reviews'],['contact','Contact']].map(l=>`<a href="#${l[0]}">${l[1]}</a>`).join('')}</div>`:''}</div>`).join('');
 $('#m-inv').innerHTML=invMenu();$('#m-rent').innerHTML=rentMenu();$('#drawer').innerHTML=drawer();$('#foot').innerHTML=footer();
 const MENUS=['m-inv','m-rent','m-about'];
@@ -142,7 +142,9 @@ function mega(all){const w=$('#m-inv .mg'),d=document.createElement('div');d.inn
 document.addEventListener('focusin',e=>{const g=e.target.closest?.('[data-gk]'),i=e.target.closest?.('[data-gi]');if(g&&g.matches(':focus-visible')&&g.dataset.gk!==G.key){G.key=g.dataset.gk;G.in='';mega()}else if(i&&i.matches(':focus-visible')&&i.dataset.gi!==G.in){G.in=i.dataset.gi;mega()}});
 
 /* ---- color preview ---- */
-function scheme(k,save){const g=k==='gray';g?document.documentElement.dataset.scheme='gray':delete document.documentElement.dataset.scheme;$$('.scheme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scheme===(g?'gray':'brand')));$('meta[name=theme-color]').content=g?'#24272C':'#00226A';if(save)try{localStorage.setItem('pe-scheme',g?'gray':'brand')}catch{}}
+const tint=()=>{const r=document.documentElement;$('meta[name=theme-color]').content=r.dataset.theme==='dark'?'#0F141B':r.dataset.scheme==='gray'?'#24272C':'#00226A';$$('[data-theme-switch]').forEach(b=>b.setAttribute('aria-label',r.dataset.theme==='dark'?'Switch to light mode':'Switch to dark mode'))};
+function theme(){const r=document.documentElement,dark=r.dataset.theme!=='dark';dark?r.dataset.theme='dark':delete r.dataset.theme;tint();try{localStorage.setItem('pe-theme',dark?'dark':'light')}catch{}}
+function scheme(k,save){const g=k==='gray';g?document.documentElement.dataset.scheme='gray':delete document.documentElement.dataset.scheme;$$('.scheme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scheme===(g?'gray':'brand')));tint();if(save)try{localStorage.setItem('pe-scheme',g?'gray':'brand')}catch{}}
 scheme(document.documentElement.dataset.scheme);
 
 /* ---- sign-up: records what was agreed to, and posts to HubSpot once the IDs in data.js are filled in ---- */
@@ -166,6 +168,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a'),x=e.t
  else if(b.id==='finder'&&innerWidth>1180){$('header.top').classList.add('ask');stuck();$('#hs').focus({preventScroll:true})}
  else if(b.id==='finder'){const h=$('header.top'),o=!h.classList.contains('finding');closeMenus();h.classList.toggle('finding',o);b.setAttribute('aria-expanded',o);if(o)$('#hs').focus()}
  else if(b.id==='bgo'){const f={...DEF(),pay:S.budget};addEventListener('hashchange',v=>{v.stopImmediatePropagation();S.f=f;go(true);scrollTo(0,0)},{once:true,capture:true});location.hash='inventory--search'}
+ else if('themeSwitch' in d)theme();
  else if(d.scheme)scheme(d.scheme,1);
  else if('alerts' in d)alerts(d.alerts);
  else if(d.copy){const ok=()=>toast('Copied');navigator.clipboard?.writeText(d.copy).then(ok,()=>toast('Copy is blocked here. Select the text instead.'))}

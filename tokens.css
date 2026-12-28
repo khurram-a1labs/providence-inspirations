@@ -9,7 +9,9 @@
   --gray-0:#FFFFFF;--gray-50:#F7F8F9;--gray-100:#EDEFF1;--gray-300:#C9CCD1;--gray-500:#78787B;--gray-700:#44484E;--gray-900:#16191D;
   --success:#1E8E5A;--warning:#B7791F;--error:#C93636;
   --bg-default:var(--gray-0);--bg-subtle:var(--gray-50);--text-primary:var(--gray-900);--text-secondary:var(--gray-700);
-  --text-link:var(--blue-700);--border:var(--gray-300);--action-primary:var(--blue-700);--action-primary-hover:var(--blue-900);
+  --ink:var(--blue-700);--card:#fff;--glass:#ffffffeb;--ok:#146C43;--hov:var(--blue-100);--panel:var(--blue-700);
+  --line:#C3C9D5;--mapbg:#E9EDF2;--maproad:#fff;--mapedge:#AEB8C5;--mapedge2:#C6CDD6;--maptext:#2B3036;--mapwater:#B9CDE4;--mapwatertext:#55749A;--mapsign:#8A939F;
+  --text-link:var(--ink);--border:var(--gray-300);--action-primary:var(--blue-700);--action-primary-hover:var(--blue-900);
   --accent:var(--orange-500);--on-action:var(--gray-0);--on-accent:var(--gray-900);
   --font-sans:Inter,Arial,sans-serif;
   --size-xs:12px;--size-sm:14px;--size-md:16px;--size-lg:20px;--size-xl:24px;--size-2xl:32px;--size-3xl:40px;--size-4xl:56px;
@@ -24,4 +26,20 @@
 :root[data-scheme=gray]{
   --blue-50:#F1F2F3;--blue-100:#DADDE1;--blue-300:#9BA1A9;--blue-500:#59606A;--blue-700:#24272C;--blue-900:#121417;
   --orange-50:#F7F7F8;--orange-100:#E5E7EA;--orange-300:#E4E6E9;--orange-500:#CFD3D8;--orange-700:#5F656D;--orange-900:#2B2F35;--star:#3A3F46;
+}
+
+/* Dark mode: works with both color schemes. Same names, dark values. */
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --gray-0:#0F141B;--gray-50:#161C25;--gray-100:#232B37;--gray-300:#3B4553;--gray-500:#8D97A5;--gray-700:#B7BFCA;--gray-900:#EFF2F6;
+  --blue-50:#1A2540;--blue-700:#2450AE;--blue-500:#7FA0EA;
+  --card:#19202A;--glass:#19202Aeb;--ok:#5BD29B;--ink:#A9C1F7;--hov:#26365C;--panel:#0B1F52;--line:#3B4553;
+  --action-primary-hover:#3161C8;--on-action:#fff;--on-accent:#16191D;
+  --success:#4CC38A;--warning:#E0A84A;--error:#FF8A8A;
+  --mapbg:#1B232E;--maproad:#465264;--mapedge:#2C3543;--mapedge2:#2C3543;--maptext:#E4E8EE;--mapwater:#24476F;--mapwatertext:#9DBDE4;--mapsign:#5D6979;
+  --shadow-sm:0 1px 3px 0 #0006;--shadow-md:0 4px 12px 0 #0007;--shadow-lg:0 12px 32px 0 #0009;
+}
+:root[data-theme=dark][data-scheme=gray]{
+  --gray-0:#121416;--gray-50:#191C1F;--gray-100:#272B30;--gray-300:#41474F;--card:#1C1F23;--line:#41474F;
+  --blue-50:#262A2F;--blue-700:#4B525C;--blue-500:#A9B0BA;--ink:#D3D8DE;--hov:#343A42;--panel:#1B1E22;--action-primary-hover:#5F6772;--star:#CFD3D8;
 }
